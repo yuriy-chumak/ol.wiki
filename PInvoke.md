@@ -1,4 +1,23 @@
+# Introduction
+Виртуальная машина OL (olvm) разработана в том числе и чтобы сделать "легким" взаимодействие с существующим кодом, написанным на других языках программирования. В сущности, все что вам надо сделать - это создать корректную декларацию используемой функции, все остальное сделает среда исполнения olvm.
 Механизм *P*latform *Invoke*.
+
+Приводимые дальше примеры будут основаны на использовании функций OpenGL и SQLite, как вполне достаточные для демонстрации всего спектра возможностей механизма PInvoke.
+
+# Library Handling
+## Windows DLL Search Path
+TBD.
+## Linux Shared Library Search Path
+TBD.
+## Android Shared Library Search Path
+TBD.
+## Mac OS X Framework and .dylib Search Path
+TBD.
+## Library Names
+
+# Invoking Unmanaged Code
+
+
 
 Технически механизм pinvoke не отличается для разных операционных систем. Различие между OS спрятано в бекэнде, который может однозначно сделать привязку как в Windows, так и в Linux, MacOS и даже Web (в смысле asm.js).
 
