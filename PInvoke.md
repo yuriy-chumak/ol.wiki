@@ -30,8 +30,7 @@
 (define uname (syscall 63 0 0 0))
 (define GL_LIBRARY
    (if (string-eq? (car uname) "Windows")  "opengl32"
-   (if (string-eq? (car uname) "Linux")    "libGL.so"
-   )))
+   (if (string-eq? (car uname) "Linux")    "libGL.so")))
 
 (define % (dlopen GL_LIBRARY RTLD_LAZY))
 (define GetProcAddress
