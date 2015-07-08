@@ -1,19 +1,65 @@
-Механизм pinvoke для (пока-что Windows).
+Механизм *P*latform *Invoke*.
 
-Технически механизм pinvoke не будет отличаться для разных операционных систем. Различие между ними будет спрятано в бекэнде, который сможет однозначно сделать привязку как в Windows, так и в Linux, MacOS и даже Web (в смысле asm.js).
+Технически механизм pinvoke не отличается для разных операционных систем. Различие между OS спрятано в бекэнде, который может однозначно сделать привязку как в Windows, так и в Linux, MacOS и даже Web (в смысле asm.js).
 
-Итак, основой pinvoke механизма являются три sys-prim вызова с кодами 30, 31 и 32 (коды могут в будущем измениться). Первые два вызова назовем соответственно их аналогам из линукса dlopen и dlsym. Третий же вызов является непрямым вызовом функции и специального названия для него нет.
+Итак, основой pinvoke механизма являются три sys-prim вызова с кодами 1030, 1031 и 1032 (коды могут в будущем измениться), а также native функция pinvoke(). Первые два вызова назовем соответственно их аналогам из линукса dlopen и dlsym. Третий же вызов является непрямым вызовом функции и специального названия для него нет.
 
-Создадим два макроса, которые реализуют поведение 30 и 31 вызовов и одновременно прячут неинтересные программисту подробности работы с системой:
+Создадим два макроса, которые реализуют поведение 1030 и 1031 вызовов и одновременно прячут неинтересные программисту подробности работы с системой:
+```scheme
+(define (dlopen name flag) (sys-prim 1030 (if (string? name) (c-string name) name) flag #false))
 
-(define (dlopen name flag) (sys-prim 30 (c-string name) flag #false))
-Эта функция ищет динамическую библиотеку с именем name, загружает ее, если она еще не загружена, в адресное пространство процесса и возвращает уникальный указатель, идентифицирующий ее родимую. Далее этот указатель будет использоваться в вызовах dlsym.
-Под asm.js поведение этой функции (которое "под капотом") будет несколько отличаться. Дело в том, что asm.js не позволяет загружать сторонние библиотеки (хотя надо проверить) и, соответственно, виртуальная машина будет симулировать описанное выше поведение для динамической привязки к статически прилинкованным используемым библиотекам. Например, для работы с opengl.
+; The MODE argument to `dlopen' contains one of the following:
+(define RTLD_LAZY       #x00001)  ; Lazy function call binding.
+(define RTLD_NOW        #x00002)  ; Immediate function call binding.
+(define RTLD_BINDING_MASK   #x3)  ; Mask of binding time value.
+(define RTLD_NOLOAD     #x00004)  ; Do not load the object.
+(define RTLD_DEEPBIND   #x00008)  ; Use deep binding.
+```
+Эта функция ищет динамическую библиотеку с именем name, загружает ее, если она еще не загружена, в адресное пространство процесса и возвращает уникальный port, идентифицирующий ее родимую. Далее этот port будет использоваться в вызовах dlsym.
+Под asm.js поведение этой функции (которое "под капотом") будет несколько отличаться. Дело в том, что asm.js не позволяет загружать сторонние библиотеки (хотя надо проверить) и, соответственно, виртуальная машина будет симулировать описанное выше поведение для динамической привязки к статически прилинкованным используемым библиотекам.
 
+Для облегчения вызовов нейтивных функций и автоматического приведения lisp типов к системным (и назад) служит native функция pinvoke(), которая включена в olvm.c и компилируется при включенном HAS_PINVOKE=1. Соответственно, для вызова, например, OpenGL библиотек у нас будут вот такие процедуры:
+
+```scheme
+(define uname (syscall 63 0 0 0))
+(define GL_LIBRARY
+   (if (string-eq? (car uname) "Windows")  "opengl32"
+   (if (string-eq? (car uname) "Linux")    "libGL.so"
+   )))
+
+(define % (dlopen GL_LIBRARY RTLD_LAZY))
+(define GetProcAddress
+   (dlsym % type-port
+      (if (string-eq? (car uname) "Windows")  "wglGetProcAddress"
+      (if (string-eq? (car uname) "Linux")    "glXGetProcAddress"))
+    type-string))
+
+(define (glGetProcAddress type name . prototype)
+   (let ((rtty (cons type prototype))
+         (function (GetProcAddress (c-string name)))) ; todo: избавиться от (c-string)
+      (if function
+      (lambda args
+         (exec pinvoke function rtty args)))))
+```
+В результате у нас появится функция glGetProcAddress, возвращающая обертку над запрашиваемой нейтивной функцией OpenGL с автоматическим приведением типов. Пример использования можно посмотреть в x11.ol, или вот так:
+```scheme
+(define glShaderSource    (glGetProcAddress GLvoid "glShaderSource" GLuint GLsizei GLchar** GLint*))
+; и вызов
+(glShaderSource vs 2 (tuple (c-string "#version 120 // OpenGL 2.1\n")
+                            (c-string "
+    void main() {
+        gl_Position = gl_Vertex; // - vec4(1.0, 1.0, 0.0, 0.0); // gl_ModelViewMatrix * gl_Vertex
+    }")) null)
+
+```
+
+Например, для работы с opengl.
+```scheme
 (define (get-proc-address  type dll name) ; todo: переименовать в get-proc-address ?
    (let ((function (cons type (sys-prim 31 dll (c-string name) #false)))) ; todo: избавиться от (c-string)
       (lambda args
          (sys-prim 32 (cdr function) (car function) args))))
+```
 Эта функция создает именованный вызов сторонней (native) функции и связывает ее с понятным именем. Например,
 (define glViewport        (get-proc-address type-fix+ opengl32 "glViewport"))
 (glViewport 0 0 width height)
