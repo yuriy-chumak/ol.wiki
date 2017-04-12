@@ -1,5 +1,6 @@
-This info is outdated!
-Please, check the actual info at the [project page](yuriy-chumak.github.io/ol/)!
+**This info is outdated!**
+**Please, check the actual info at the [project page](yuriy-chumak.github.io/ol/)!**
+
 
 # Модель памяти в виртуальной OL-машине
 Все данные, которыми оперирует виртуальная машина Owl Lisp (olvm), делятся на
