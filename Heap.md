@@ -1,5 +1,5 @@
 **This info is outdated!**
-**Please, check the actual info at the [project page](yuriy-chumak.github.io/ol/)!**
+**Please, check the actual info at the [project page](https://yuriy-chumak.github.io/ol/)!**
 
 
 # Модель памяти в виртуальной OL-машине
