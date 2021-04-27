@@ -1,23 +1,25 @@
-Welcome to the ol wiki!
+Otus Lisp (Ol in short) is a purely functional dialect of Lisp.
 
-FFI (Foreign Function Interface)
-================================
+Getting Started
+===============
 
-```scheme
-(import (otus ffi))
-(define libm (load-dynamic-library "libm.so.6"))
+Requirements
+------------
+TBD.
 
-(define sin (libm fft-double "sin" fft-double))
-(print "(sin 2) = " (sin 2))
-```
 
-Type declarations:
+Standard procedures
+===================
 
-char <- fft-char (fft-signed-char, fft-unsigned-char)
-int <- fft-int (fft-signed-int, fft-unsigned-int)
-etc.
+Equivalence predicates
+----------------------
 
-char* <-
- * if "char*" mean a zero-ended string, then we should use "type-string". In case of unicode string the convertion "string -> utf-8 encoded string" will be done automatically by ffi library.
- * if "char*" mean a byte-stream, then we should use "type-vector". No any convertion is expected.
+#true, #false
+(eq? obj1 obj2)
+(eqv? obj1 obj2)
+(equal? obj1 obj2)
 
+Numbers
+-------
+
+...
