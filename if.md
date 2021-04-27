@@ -1,6 +1,3 @@
-If
-==
-
 Ol provides extended syntax for `if` statement.
 
 This is classic R<sup>7</sup>RS `if` statement:
