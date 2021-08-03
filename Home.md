@@ -18,15 +18,4 @@ Ol interpreter/compiler, which can compile and run text scripts, requires 2MB of
 Standard procedures
 ===================
 
-Equivalence predicates
-----------------------
-
-#true, #false
-(eq? obj1 obj2)
-(eqv? obj1 obj2)
-(equal? obj1 obj2)
-
-Numbers
--------
-
-...
+TBD.
