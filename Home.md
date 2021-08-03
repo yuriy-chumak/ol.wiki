@@ -1,11 +1,18 @@
 Otus Lisp (Ol in short) is a purely functional dialect of Lisp.
 
+Otus Lisp language based on Scheme [R<sup>7</sup>RS](https://small.r7rs.org/) ([PDF](https://small.r7rs.org/attachment/r7rs.pdf)) with little changes and extensions.
+
+
 Getting Started
 ===============
 
 Requirements
 ------------
-TBD.
+Nothing special requirements are expected.
+
+Ol should be easy to get up and run on most POSIX-compliant systems (such as Linux, macOS, Android, BSD's, webOS, Solaris, Minoca, PonyOS, etc.) and Windows (since ancient win95). All modern hardware architectures is supported (i686 and x86_64; armv5, v7, v8, and aarch64; ppc and ppc64, mips).
+
+Ol interpreter/compiler, which can compile and run text scripts, requires 2MB of memory and 0.5MB of disk space for the binary itself. The Olvm (Ol virtual machine without interpreter/compiler), which can run binary (pre-compiled) scripts, requires 20K of memory for simplest scripts and less than 0.1MB for the binary itself.
 
 
 Standard procedures
