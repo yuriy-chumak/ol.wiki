@@ -17,7 +17,7 @@ Ol provides special words `then` and `else` and extends `if` statement as:
   * `(if <expression> then <then1-clause> .. <thenN-clause> else <else-clause>)`
   * `(if <expression> then <then1-clause> .. <thenN-clause> else <else1-clause> .. <elseN-clause>)`
 
-As you can see no more `begin` is required if you use `then` or `else`. You cose is now became more human readable:
+As you can see no more `begin` is required if you use `then` or `else`. Your code is now became more human readable:
 ```
 (if some-expression
   then please-do-something
