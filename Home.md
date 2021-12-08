@@ -14,8 +14,91 @@ Ol should be easy to get up and run on most POSIX-compliant systems (such as Lin
 
 Ol interpreter/compiler, which can compile and run text scripts, requires 2MB of memory and 0.5MB of disk space for the binary itself. The Olvm (Ol virtual machine without interpreter/compiler), which can run binary (pre-compiled) scripts, requires 20K of memory for simplest scripts and less than 0.1MB for the binary itself.
 
+Base library
+============
 
-Standard procedures
+Equivalence predicates
+----------------------
+
+Numbers
+-------
+
+Booleans
+--------
+
+Pairs and lists
+---------------
+
+Symbols
+-------
+
+Characters
+----------
+
+Strings
+-------
+
+Vectors
+-------
+
+Bytevectors
+-----------
+
+Control features
+----------------
+
+Exceptions
+----------
+
+Environments and evaluation
+---------------------------
+
+Input and output
+----------------
+
+System interface
+----------------
+
+
+Case-Lambda Library
 ===================
 
-TBD.
+Char Library
+============
+
+Complex Library
+===============
+
+CxR Library
+===========
+
+Eval Library
+============
+
+File Library
+============
+
+Inexact Library
+===============
+
+Lazy Library
+============
+
+Load Library
+============
+
+Process-Context Library
+=======================
+
+Read Library
+============
+
+Repl Library
+============
+
+Time Library
+============
+
+Write Library
+=============
+
