@@ -8,7 +8,7 @@ Getting Started
 
 Requirements
 ------------
-Nothing special requirements are expected.
+No special requirements are expected.
 
 Ol should be easy to get up and run on most POSIX-compliant systems (such as Linux, macOS, Android, BSD's, webOS, Solaris, Minoca, PonyOS, etc.) and Windows (since ancient win95). All modern hardware architectures is supported (i686 and x86_64; armv5, v7, v8, and aarch64; ppc and ppc64, mips).
 
