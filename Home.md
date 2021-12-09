@@ -20,6 +20,16 @@ Base library
 Equivalence predicates
 ----------------------
 
+`eq?`, `eqv?`, `equal?` - objects/values comparison.
+
+* **([eq?](https://github.com/yuriy-chumak/ol/blob/4bfd67d8025d0c4fcf5fc691520fe2141124f85a/src/vm.scm#L176) a b)** is a strict comparison - #true only for the same object.
+* **([eqv?](https://github.com/yuriy-chumak/ol/blob/4bfd67d8025d0c4fcf5fc691520fe2141124f85a/libraries/scheme/core.scm#L537) a b)** less strict - #true for the same object and for equal numbers (including rational, complex, and inexact if supported).
+* **([equal?](https://github.com/yuriy-chumak/ol/blob/4bfd67d8025d0c4fcf5fc691520fe2141124f85a/libraries/scheme/core.scm#L507) a b)** is a recursive comparison in terms of `eq?` for every simple element.
+
+`less?` - objects/values comparison, *ol specific.
+
+* **([less?](https://github.com/yuriy-chumak/ol/blob/4bfd67d8025d0c4fcf5fc691520fe2141124f85a/src/vm.scm#L177) a b)** - #true if a less than b for values or elder for references.
+
 Numbers
 -------
 
