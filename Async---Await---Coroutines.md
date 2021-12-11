@@ -40,7 +40,7 @@ As example let's make a coroutine that produce sequence of a numbers every time 
    (this (+ id 1))))))
 
 (define (generate-unique-id)
-   (await (mail coname #f)))
+   (await (mail 'ids #f)))
 ```
 Testing of a coroutine:
 ```
