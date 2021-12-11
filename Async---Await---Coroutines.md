@@ -37,22 +37,23 @@ As example let's make a coroutine that produce sequence of a numbers every time 
 (let*((envelope (wait-mail))
       (sender msg envelope))
    (mail sender id)
-   (this (+ id 1))))))
+   (this (+ id msg))))))
 
-(define (generate-unique-id)
-   (await (mail 'ids #f)))
+(define (generate-unique-id n)
+   (await (mail 'ids n)))
 ```
 Testing of a coroutine:
 ```
-> (generate-unique-id)
+> (generate-unique-id 7)
 1
-> (generate-unique-id)
-2
-> (generate-unique-id)
-3
+> (generate-unique-id 11)
+8
+> (generate-unique-id -3)
+19
+> (generate-unique-id 0)
+16
 ```
-Coroutines used by Ol internally to process symbols and bytecode tables.
-
 
 Coroutines extend the purely functional paradigm of Otus Lisp without breaking functional idioms.
-With coroutines built next libraries: (scheme read), (scheme dynamic-bindings), etc.
+
+Coroutines used by Ol internally to process symbols and bytecode tables. With coroutines built next libraries: (scheme read), (scheme dynamic-bindings), etc.
