@@ -81,7 +81,7 @@ The list of parse functions:
   * `(try-parse parser data show-error)` - tries to parse `data` stream with `parser`, returns `'(parsed-data . stream-right-part)` or #false if error. prints error if `show-error`.
   * `(parse parser data path errmsg fail-val)` - tries to parse all `data` stream with `parser`, returns parsed-data if parsed ok and stream is ended. prints `path` and `errmsg` in other case and returns `fail-val`.
 
-(lang-sexp)
+(lang sexp)
 -----------
 
   * `(sexp-parser)` - parser for s-expressions. can parse numbers, symbols, regexps, lists, strings, vectors, ffs, special words, etc.
