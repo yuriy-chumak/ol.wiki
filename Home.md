@@ -41,8 +41,8 @@ The predicates accepts true if argument is not a false.
 * **([boolean?](../../blob/4bfd67d8025d0c4fcf5fc691520fe2141124f85a/libraries/scheme/core.scm#L1157) a)** - returns #true only for #true and #false.
 * **([not](../../blob/4bfd67d8025d0c4fcf5fc691520fe2141124f85a/libraries/scheme/core.scm#L1145) a)** - returns #true if obj is false, and returns #false otherwise.
 
-Pairs and lists
----------------
+[Pairs and lists](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/pairs-and-lists.md)
+--------------------------------------------------------------------------------------------------
 
 Symbols
 -------
