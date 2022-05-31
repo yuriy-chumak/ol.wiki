@@ -20,40 +20,18 @@ Base library
 ## [Pairs and lists](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/pairs-and-lists.md)
 ## [Booleans](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/booleans.md)
 ## [Equivalence predicates](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/equivalence-predicates.md)
+## [Symbols](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/symbols.md)
 
-Numbers
--------
-
-
-Symbols
--------
-
-Characters
-----------
-
-Strings
--------
-
-Vectors
--------
-
-Bytevectors
------------
-
-Control features
-----------------
-
-Exceptions
-----------
-
-Environments and evaluation
----------------------------
-
-Input and output
-----------------
-
-System interface
-----------------
+## Numbers
+## Characters
+## Strings
+## Vectors
+## Bytevectors
+## Control features
+## Exceptions
+## Environments and evaluation
+## Input and output
+## System interface
 
 
 Case-Lambda Library
