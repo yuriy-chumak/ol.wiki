@@ -17,13 +17,13 @@ Ol interpreter/compiler, which can compile and run text scripts, requires 2MB of
 Base library
 ============
 
+## [Pairs and lists](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/pairs-and-lists.md)
+## [Booleans](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/booleans.md)
 ## [Equivalence predicates](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/equivalence-predicates.md)
 
 Numbers
 -------
 
-## [Booleans](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/booleans.md)
-## [Pairs and lists](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/pairs-and-lists.md)
 
 Symbols
 -------
