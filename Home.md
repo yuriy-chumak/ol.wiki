@@ -17,32 +17,13 @@ Ol interpreter/compiler, which can compile and run text scripts, requires 2MB of
 Base library
 ============
 
-Equivalence predicates
-----------------------
-
-`eq?`, `eqv?`, `equal?` - objects/values comparison.
-
-* **([eq?](../../blob/4bfd67d8025d0c4fcf5fc691520fe2141124f85a/src/vm.scm#L176) a b)** is a strict comparison - #true only for the same object.
-* **([eqv?](../../blob/4bfd67d8025d0c4fcf5fc691520fe2141124f85a/libraries/scheme/core.scm#L537) a b)** less strict - #true for the same object and for equal numbers (including rational, complex, and inexact if supported).
-* **([equal?](../../blob/4bfd67d8025d0c4fcf5fc691520fe2141124f85a/libraries/scheme/core.scm#L507) a b)** is a recursive comparison in terms of `eq?` for every simple element.
+# [Equivalence predicates](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/equivalence-predicates.md)
 
 Numbers
 -------
 
-Booleans
---------
-
-The standard boolean objects for true is #t, #true, and #T. The standard boolean objects for false is #f, #false, and #F.
-#T, #t, and #true are the same.
-#F, #f, and #false are the same.
-
-The predicates accepts true if argument is not a false.
-
-* **([boolean?](../../blob/4bfd67d8025d0c4fcf5fc691520fe2141124f85a/libraries/scheme/core.scm#L1157) a)** - returns #true only for #true and #false.
-* **([not](../../blob/4bfd67d8025d0c4fcf5fc691520fe2141124f85a/libraries/scheme/core.scm#L1145) a)** - returns #true if obj is false, and returns #false otherwise.
-
-[Pairs and lists](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/pairs-and-lists.md)
---------------------------------------------------------------------------------------------------
+# [Booleans](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/booleans.md)
+# [Pairs and lists](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/pairs-and-lists.md)
 
 Symbols
 -------
