@@ -21,11 +21,11 @@ Base library
 ## [Booleans](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/booleans.md)
 ## [Equivalence predicates](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/equivalence-predicates.md)
 ## [Symbols](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/symbols.md)
+## [Vectors](https://github.com/yuriy-chumak/ol/blob/master/doc/reference/vectors.md)
 
 ## Numbers
 ## Characters
 ## Strings
-## Vectors
 ## Bytevectors
 ## Control features
 ## Exceptions
